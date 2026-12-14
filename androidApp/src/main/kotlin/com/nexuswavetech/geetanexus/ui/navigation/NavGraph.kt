@@ -12,7 +12,17 @@ import com.nexuswavetech.geetanexus.ui.viewmodel.AudioViewModel
 
 sealed class Screen(val route: String) {
     object Home : Screen("home")
+    object Scriptures : Screen("scriptures")
     object Chapters : Screen("chapters")
+    object AiChat : Screen("ai_chat")
+    object Quiz : Screen("quiz")
+    object Notes : Screen("notes")
+    object ReadingPlan : Screen("reading_plan")
+    object Profile : Screen("profile")
+    object More : Screen("more")
+    object Mandir : Screen("mandir")
+    object DeityIdentity : Screen("deity_identity")
+    object Reading : Screen("reading")
     object Bookmarks : Screen("bookmarks")
     object Search : Screen("search")
     object Auth : Screen("auth")
@@ -22,6 +32,13 @@ sealed class Screen(val route: String) {
     object About : Screen("about")
     object Privacy : Screen("privacy_policy")
     object Terms : Screen("terms")
+
+    object ScriptureDetail : Screen("scripture_detail/{scriptureType}") {
+        fun route(type: String) = "scripture_detail/$type"
+    }
+    object ScriptureSectionDetail : Screen("scripture_section/{scriptureType}/{sectionId}") {
+        fun route(type: String, sectionId: String) = "scripture_section/$type/$sectionId"
+    }
 
     object ChapterDetail : Screen("chapter_detail/{chapterNumber}") {
         fun route(n: Int) = "chapter_detail/$n"
