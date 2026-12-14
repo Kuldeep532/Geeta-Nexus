@@ -63,7 +63,7 @@ fun MantraJapaScreen() {
                     modifier = Modifier.fillMaxWidth().padding(24.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Text("आज का जाप", style = MaterialTheme.typography.titleMedium)
+                    Text("जाप काउंटर", style = MaterialTheme.typography.titleMedium)
                     Text(
                         count.toString(),
                         style = MaterialTheme.typography.displayLarge,
