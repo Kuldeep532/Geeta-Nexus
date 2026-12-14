@@ -1,99 +1,50 @@
-# Gita Nexus — KMP Spiritual App
+# Gita Nexus
 
-## Project Overview
+A focused Bhagavad Gita reading app with a built-in mantra japa counter.
 
-**Gita Nexus** is a Kotlin Multiplatform (KMP) Android + iOS spiritual app covering the Bhagavad Gita, Shiva Mahapurana, and Ramcharitmanas. It provides verse reading, AI chat (Aira), TTS audio, bookmarks, quiz, notes, reading plans, and daily verse notifications.
+## App scope
 
----
+The app is intentionally limited to the following user-facing features:
+
+- Bhagavad Gita: all 18 chapters and 700 verses.
+- Verse reader: Sanskrit text, transliteration and translation where available.
+- Daily verse.
+- Search across Gita verses.
+- Local bookmarks for saved verses.
+- Continue reading from the last opened verse.
+- Mantra japa with an editable mantra, persistent counter and 108-count progress.
+- Essential privacy, terms and app information screens.
+
+Temple, other scripture libraries, AI chat, quiz, notes, reading plans, deity discovery, profile and social/community sections are not part of the app experience.
 
 ## Architecture
 
-### Security Model
-- **No API keys on device** — all keys fetched at runtime from Cloudflare Worker (`https://api-gateway.kuldeepky538.workers.dev/`)
-- **No `google-services.json`** — Firebase initialized programmatically via `BuildConfig` fields (CI/CD secrets only)
-- **Ed25519 signing** — Private key injected from `ED25519_PRIVATE_KEY` env var in CI/CD; never committed
-- **Aggressive R8** — 7 optimization passes, string obfuscation, log stripping in release
-
-### Modules
 | Module | Purpose |
-|--------|---------|
-| `shared/` | KMP shared Kotlin — domain models, repos, network, DI |
-| `androidApp/` | Android Compose UI, ViewModels, WorkManager, Firebase |
-| `iosApp/` | iOS SwiftUI entry point (XCFramework consumer) |
+| --- | --- |
+| `shared/` | Kotlin Multiplatform models, repository contracts and network data access |
+| `androidApp/` | Android application and Jetpack Compose screens |
+| `iosApp/` | iOS app entry point |
 
-### Data Flow
-```
-User → Android/iOS UI
-       → Koin ViewModels
-       → Shared Repository Interfaces
-       → Firebase Firestore (auth'd user data)
-       → Cloudflare Worker (API key proxy)
-       → Gemini / HuggingFace APIs
-```
+## Data and privacy
 
----
+- Mantra text, japa count and last-read verse are stored locally on the device.
+- Bookmarks use the app's local bookmark repository when offline.
+- API credentials must never be committed to source control.
+- Existing public Bhagavad Gita data source is configured in `AppConfig.kt`.
 
-## Key Features
+## Accessibility
 
-| Feature | Implementation |
-|---------|---------------|
-| AI Chat | `AiChatViewModel` → Cloudflare Gateway → Gemini |
-| TTS Audio | `AudioViewModel` → Cloudflare Gateway → HuggingFace |
-| Bookmarks | `FirestoreBookmarkRepository` (online) / `LocalBookmarkRepository` (offline) |
-| Notes | `FirestoreNotesRepository` → Firestore |
-| Quiz | `QuizRepositoryImpl` — static dataset, 18 questions |
-| Reading Plans | `FirestoreReadingPlanRepository` → Firestore |
-| Daily Verse | `DailyVerseWorker` — WorkManager, fires at 6 AM |
-| FCM Push | `GeetaNexusFcmService` |
+- Use Jetpack Compose Material 3.
+- Interactive controls must have clear labels for TalkBack.
+- Keep reading controls, focus order and text sizing accessible.
+- Avoid decorative emoji-only labels.
 
----
+## Build
 
-## Firebase Setup
-
-No `google-services.json` is committed. Firebase is initialized in `FirebaseManager.kt` using `BuildConfig` fields:
-
-```
-FIREBASE_API_KEY         → androidApp/build.gradle.kts secret("FIREBASE_API_KEY")
-FIREBASE_APP_ID          → secret("FIREBASE_APP_ID")
-FIREBASE_GCM_SENDER_ID   → secret("FIREBASE_GCM_SENDER_ID")
-FIREBASE_PROJECT_ID      = "geeta-nexus"
-FIREBASE_STORAGE_BUCKET  = "geeta-nexus.firebasestorage.app"
-```
-
-Set these in CI/CD environment variables (GitHub Actions secrets, etc.).
-
----
-
-## Auth
-
-Uses Android **Credential Manager** — no deprecated Google Sign-In SDK:
-- Google One Tap / Sign-In via `CredentialManager`
-- Email/Password (Firebase Auth)
-- Anonymous/Guest
-
----
-
-## Running Locally
+Android debug build:
 
 ```bash
-# Android (needs JAVA_HOME and Android SDK)
 ./gradlew :androidApp:assembleDebug
-
-# For local Firebase testing, create local.properties:
-# FIREBASE_API_KEY=...
-# FIREBASE_APP_ID=...
-# FIREBASE_GCM_SENDER_ID=...
-# ED25519_PRIVATE_KEY=...
-# GOOGLE_WEB_CLIENT_ID=...
 ```
 
----
-
-## User Preferences
-
-- Kotlin idiomatic code, no Java mixed in
-- Compose Material3 only, no View-based UI
-- All UI elements must have `contentDescription` for TalkBack accessibility
-- No secrets in source code; always use BuildConfig / CI env vars
-- minSdk = 24 (Android 7+)
-- No FastAPI / Python backend — all AI via Cloudflare Worker → third-party APIs
+The GitHub Actions workflow builds the Android debug APK on pushes and pull requests targeting `main`.
