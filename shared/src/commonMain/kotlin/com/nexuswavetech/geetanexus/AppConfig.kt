@@ -3,7 +3,8 @@ package com.nexuswavetech.geetanexus
 object AppConfig {
     // ── Identity ──────────────────────────────────────────────────────────────
     const val APP_NAME         = "Gita Nexus"
-    const val COMPANY_NAME     = "Nexus Waves Technologies"
+    const val COMPANY_NAME     = "Kuldeep Digital Services"
+    const val DEVELOPER_NAME   = "Kuldeep Kumar Yadav"
     const val COMPANY_EMAIL    = "support@nexusweb.co.in"
     const val APP_VERSION      = "2.0.0"
 
