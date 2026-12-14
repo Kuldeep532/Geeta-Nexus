@@ -98,11 +98,11 @@ fun HomeScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(
                         onClick = { navController.navigate(Screen.ReadingHistory.route) },
-                        modifier = Modifier.fillMaxWidth().semantics { contentDescription = "पढ़ने का इतिहास खोलें" }
+                        modifier = Modifier.fillMaxWidth().semantics { contentDescription = "पिछली बार पढ़ा गया श्लोक खोलें" }
                     ) {
                         Icon(Icons.Default.History, contentDescription = null)
                         Spacer(Modifier.width(8.dp))
-                        Text("पढ़ने का इतिहास")
+                        Text("पढ़ना जारी रखें")
                     }
                     OutlinedButton(
                         onClick = { navController.navigate(Screen.Bookmarks.route) },
