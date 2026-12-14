@@ -95,7 +95,7 @@ fun MantraJapaScreen() {
                     OutlinedButton(
                         onClick = { showResetConfirmation = true },
                         modifier = Modifier.fillMaxWidth().semantics {
-                            contentDescription = "आज का जाप काउंटर रीसेट करें"
+                            contentDescription = "जाप काउंटर रीसेट करें"
                         }
                     ) {
                         Icon(Icons.Default.Refresh, contentDescription = null)
