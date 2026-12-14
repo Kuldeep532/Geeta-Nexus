@@ -51,7 +51,7 @@ fun VerseReaderScreen(
         gitaViewModel.loadVerse(chapterNumber, verseNumber)
     }
 
-    val verse = (verseState as? com.nexuswavetech.geetanexus.ui.viewmodel.VerseUiState.Success)?.verse
+    val verse = (verseState as? com.nexuswavetech.geetanexus.ui.viewmodel.VerseUiState.Success)?.verses?.firstOrNull()
     val verseId = verse?.id ?: "$chapterNumber.$verseNumber"
     val isThisAudioPlaying = currentAudioId == verseId && isPlaying
 
