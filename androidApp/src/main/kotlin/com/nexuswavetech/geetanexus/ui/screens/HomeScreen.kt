@@ -60,6 +60,13 @@ fun HomeScreen(
                             onDismissRequest = { showInfoMenu = false }
                         ) {
                             DropdownMenuItem(
+                                text = { Text("खाता") },
+                                onClick = {
+                                    showInfoMenu = false
+                                    navController.navigate(Screen.Account.route)
+                                }
+                            )
+                            DropdownMenuItem(
                                 text = { Text("गोपनीयता नीति") },
                                 onClick = {
                                     showInfoMenu = false
