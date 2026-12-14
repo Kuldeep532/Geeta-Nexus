@@ -36,12 +36,13 @@ private val Context.offlineStore by preferencesDataStore(name = "offline_cache_v
 // ── FirestoreBookmarkRepository ───────────────────────────────────────────────
 
 class FirestoreBookmarkRepository(private val context: Context) : BookmarkRepository {
+    private val localRepository = LocalBookmarkRepository(context)
     private val tag = "BookmarkRepo"
     private val CACHE_KEY = stringPreferencesKey("bookmarks_json")
     private val json = Json { ignoreUnknownKeys = true }
 
     override fun getBookmarksFlow(): Flow<List<BookmarkEntry>> {
-        val uid = currentUid ?: return flowOf(emptyList())
+        val uid = currentUid ?: return localRepository.getBookmarksFlow()
         return callbackFlow {
             val listener = bookmarksCol(uid)
                 .addSnapshotListener { snap, err ->
@@ -66,8 +67,9 @@ class FirestoreBookmarkRepository(private val context: Context) : BookmarkReposi
         }
     }
 
-    override suspend fun getBookmarks(): Result<List<BookmarkEntry>> = runCatching {
-        val uid = currentUid ?: return@runCatching emptyList()
+    override suspend fun getBookmarks(): Result<List<BookmarkEntry>> {
+        val uid = currentUid ?: return localRepository.getBookmarks()
+        return runCatching {
         bookmarksCol(uid).get().await().documents.mapNotNull { doc ->
             runCatching {
                 BookmarkEntry(
@@ -81,10 +83,11 @@ class FirestoreBookmarkRepository(private val context: Context) : BookmarkReposi
                 )
             }.getOrNull()
         }
+        }
     }
 
     override suspend fun addBookmark(entry: BookmarkEntry): Result<Unit> = runCatching {
-        val uid = currentUid ?: throw IllegalStateException("Not signed in")
+        val uid = currentUid ?: return@runCatching localRepository.addBookmark(entry).getOrThrow()
         val data = mapOf(
             "verseId"       to entry.verseId,
             "scripture"     to entry.scripture.name,
@@ -98,12 +101,12 @@ class FirestoreBookmarkRepository(private val context: Context) : BookmarkReposi
     }
 
     override suspend fun removeBookmark(verseId: String): Result<Unit> = runCatching {
-        val uid = currentUid ?: throw IllegalStateException("Not signed in")
+        val uid = currentUid ?: return@runCatching localRepository.removeBookmark(verseId).getOrThrow()
         bookmarksCol(uid).document(verseId.replace(".", "_")).delete().await()
     }
 
     override suspend fun isBookmarked(verseId: String): Boolean {
-        val uid = currentUid ?: return false
+        val uid = currentUid ?: return localRepository.isBookmarked(verseId)
         return runCatching {
             bookmarksCol(uid).document(verseId.replace(".", "_")).get().await().exists()
         }.getOrDefault(false)
