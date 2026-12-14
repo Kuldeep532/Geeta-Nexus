@@ -21,54 +21,67 @@ fun TermsScreen(navController: NavController) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Terms of Service", fontWeight = FontWeight.Bold) },
+                title = { Text("सेवा की शर्तें", fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.Default.ArrowBack, contentDescription = "वापस जाएँ")
                     }
                 }
             )
         }
     ) { padding ->
         LazyColumn(
-            modifier       = Modifier.fillMaxSize().padding(padding),
+            modifier = Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item {
-                Text("Effective date: June 2025", style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    "प्रभावी तारीख: दिसंबर 2026",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
-
-            termsSection("1. Acceptance of Terms",
-                "By downloading, installing, or using ${AppConfig.APP_NAME} ("the App"), you agree to be bound by these Terms of Service. If you do not agree to these terms, do not use the App.\n\nThe App is operated by ${AppConfig.COMPANY_NAME} ("Company", "we", "us").")
-
-            termsSection("2. Description of Service",
-                "${AppConfig.APP_NAME} provides:\n• Digital access to the Bhagavad Gita, Shiva Mahapurana, and Ramcharitmanas\n• An AI-powered spiritual guidance assistant (Aira)\n• Text-to-speech audio narration of sacred texts\n• Personal bookmarking and journaling features\n• Community and devotional resources\n\nThe App is provided free of charge. Premium features may be introduced in future updates.")
-
-            termsSection("3. User Conduct",
-                "You agree NOT to:\n• Use the App for any unlawful purpose\n• Attempt to reverse-engineer, decompile, or extract source code\n• Use the AI assistant to generate harmful, offensive, or misleading content\n• Circumvent the security measures (Ed25519 signature verification) protecting the API\n• Impersonate another person or entity\n• Use the App to spam or harass others")
-
-            termsSection("4. Intellectual Property",
-                "The sacred texts included (Bhagavad Gita, Shiva Mahapurana, Ramcharitmanas) are in the public domain. The translations and commentary used may be sourced from various open-license providers.\n\nThe App's source code, design, branding, logo, and AI system (Aira) are the intellectual property of ${AppConfig.COMPANY_NAME}. You may not reproduce, distribute, or create derivative works without written permission.\n\nUser-generated content (journal entries, bookmarks) remains your property and is stored only on your device.")
-
-            termsSection("5. AI Disclaimer",
-                "Aira, our AI spiritual guide, is powered by Google Gemini and other AI models. While we strive for accuracy:\n\n• AI responses are for informational and inspirational purposes only\n• AI may make errors in interpreting scripture — always consult a qualified guru or scholar for important spiritual decisions\n• The AI does not replace professional advice of any kind (medical, legal, financial, or otherwise)\n• We are not responsible for decisions made based solely on AI-generated responses")
-
-            termsSection("6. Audio Content",
-                "Text-to-speech audio is generated on-demand using AI models. The audio:\n• Is for personal, non-commercial use only\n• May not be downloaded, distributed, or used commercially\n• Quality may vary based on AI model performance\n• Requires internet connectivity to generate")
-
-            termsSection("7. Availability & Changes",
-                "We reserve the right to:\n• Modify, suspend, or discontinue any part of the App without notice\n• Update these Terms at any time (continued use = acceptance)\n• Change or remove features, including AI capabilities, based on third-party API availability\n\nWe will make reasonable efforts to notify users of significant changes.")
-
-            termsSection("8. Limitation of Liability",
-                "${AppConfig.COMPANY_NAME} and its officers, directors, employees, and agents shall not be liable for:\n• Any indirect, incidental, special, or consequential damages\n• Loss of data or profits\n• Errors in AI-generated spiritual guidance\n• Service interruptions\n\nThe App is provided 'as is' without warranties of any kind.")
-
-            termsSection("9. Governing Law",
-                "These Terms shall be governed by and construed in accordance with the laws of India. Any disputes shall be subject to the exclusive jurisdiction of courts in India.")
-
-            termsSection("10. Contact",
-                "For questions about these Terms:\n\n${AppConfig.COMPANY_NAME}\nEmail: ${AppConfig.COMPANY_EMAIL}\nWebsite: ${AppConfig.Social.WEBSITE}")
+            termsSection(
+                "1. शर्तों की स्वीकृति",
+                "${AppConfig.APP_NAME} का उपयोग करके आप इन सेवा शर्तों से सहमत होते हैं। यदि आप इन शर्तों से सहमत नहीं हैं, तो कृपया ऐप का उपयोग न करें। ऐप का संचालन ${AppConfig.COMPANY_NAME} करता है।"
+            )
+            termsSection(
+                "2. ऐप की सुविधाएँ",
+                "ऐप में भगवद्गीता के अध्याय और श्लोक पढ़ना, श्लोक खोजना, पसंदीदा श्लोक सहेजना, पिछली पढ़ाई जारी रखना और मंत्र जाप काउंटर का उपयोग करना शामिल है। जहाँ उपलब्ध हो, श्लोक का ऑडियो भी चलाया जा सकता है।"
+            )
+            termsSection(
+                "3. उचित उपयोग",
+                "आप ऐप का उपयोग कानून के अनुरूप और दूसरों के अधिकारों का सम्मान करते हुए करेंगे। ऐप की सुरक्षा को नुकसान पहुँचाने, सेवा में बाधा डालने या अनधिकृत तरीके से डेटा प्राप्त करने का प्रयास न करें।"
+            )
+            termsSection(
+                "4. सामग्री और अधिकार",
+                "भगवद्गीता के मूल श्लोक पारंपरिक सार्वजनिक धार्मिक साहित्य का हिस्सा हैं। ऐप में उपलब्ध डेटा, अनुवाद और अन्य सामग्री संबंधित स्रोतों की लागू शर्तों के अधीन हो सकती है। ऐप के नाम, डिज़ाइन और सॉफ़्टवेयर अधिकार उनके संबंधित अधिकारधारकों के पास सुरक्षित हैं।"
+            )
+            termsSection(
+                "5. आध्यात्मिक जानकारी",
+                "ऐप पढ़ने और व्यक्तिगत अध्ययन में सहायता के लिए है। इसमें उपलब्ध अनुवाद या व्याख्या को किसी योग्य शिक्षक, आचार्य या विद्वान के मार्गदर्शन का विकल्प न मानें। महत्वपूर्ण आध्यात्मिक निर्णय सोच-समझकर लें।"
+            )
+            termsSection(
+                "6. ऑडियो सुविधा",
+                "ऑडियो सुविधा इंटरनेट और संबंधित बाहरी सेवा की उपलब्धता पर निर्भर हो सकती है। ऑडियो की गुणवत्ता और उपलब्धता समय के साथ बदल सकती है।"
+            )
+            termsSection(
+                "7. उपलब्धता और बदलाव",
+                "ऐप की सुविधाएँ समय-समय पर बदली, सुधारी या हटाई जा सकती हैं। हम सेवा को उपलब्ध रखने का उचित प्रयास करते हैं, लेकिन बिना रुकावट उपलब्धता की गारंटी नहीं देते।"
+            )
+            termsSection(
+                "8. दायित्व की सीमा",
+                "ऐप उपलब्ध सामग्री और सुविधाओं के आधार पर प्रदान किया जाता है। सेवा में अस्थायी रुकावट, बाहरी डेटा स्रोत की अनुपलब्धता या डिवाइस की समस्या से होने वाली हानि के लिए लागू कानून की सीमा के भीतर हमारी जिम्मेदारी सीमित रहेगी।"
+            )
+            termsSection(
+                "9. लागू कानून",
+                "इन शर्तों पर भारत के लागू कानून लागू होंगे। किसी विवाद का समाधान भारत के सक्षम न्यायालयों के अधिकार क्षेत्र में होगा।"
+            )
+            termsSection(
+                "10. संपर्क",
+                "${AppConfig.COMPANY_NAME}\nईमेल: ${AppConfig.COMPANY_EMAIL}\nवेबसाइट: ${AppConfig.Social.WEBSITE}"
+            )
         }
     }
 }
@@ -76,10 +89,17 @@ fun TermsScreen(navController: NavController) {
 private fun LazyListScope.termsSection(title: String, body: String) {
     item {
         ElevatedCard(shape = RoundedCornerShape(16.dp)) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                Text(body, style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, lineHeight = 22.sp)
+                Text(
+                    body,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    lineHeight = 22.sp
+                )
             }
         }
     }
