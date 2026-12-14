@@ -7,6 +7,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -29,6 +30,7 @@ fun HomeScreen(
     homeViewModel: HomeViewModel = koinViewModel()
 ) {
     val dailyVerse by homeViewModel.dailyVerse.collectAsState()
+    var showInfoMenu by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -48,6 +50,38 @@ fun HomeScreen(
                         onClick = { navController.navigate(Screen.Search.route) },
                         modifier = Modifier.semantics { contentDescription = "श्लोक खोजें" }
                     ) { Icon(Icons.Default.Search, contentDescription = null) }
+                    Box {
+                        IconButton(
+                            onClick = { showInfoMenu = true },
+                            modifier = Modifier.semantics { contentDescription = "ऐप की आवश्यक जानकारी" }
+                        ) { Icon(Icons.Default.MoreVert, contentDescription = null) }
+                        DropdownMenu(
+                            expanded = showInfoMenu,
+                            onDismissRequest = { showInfoMenu = false }
+                        ) {
+                            DropdownMenuItem(
+                                text = { Text("गोपनीयता नीति") },
+                                onClick = {
+                                    showInfoMenu = false
+                                    navController.navigate(Screen.Privacy.route)
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("सेवा की शर्तें") },
+                                onClick = {
+                                    showInfoMenu = false
+                                    navController.navigate(Screen.Terms.route)
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text("ऐप के बारे में") },
+                                onClick = {
+                                    showInfoMenu = false
+                                    navController.navigate(Screen.About.route)
+                                }
+                            )
+                        }
+                    }
                 }
             )
         }
