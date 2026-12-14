@@ -75,7 +75,7 @@ fun MantraJapaScreen() {
                     )
                     Text("108 जाप का लक्ष्य", style = MaterialTheme.typography.bodyMedium)
                     LinearProgressIndicator(
-                        progress = { (count.coerceAtMost(108) / 108f) },
+                        progress = (count.coerceAtMost(108) / 108f),
                         modifier = Modifier.fillMaxWidth()
                     )
                     Button(
