@@ -83,3 +83,21 @@ private fun ChapterCard(chapter: Chapter, onClick: () -> Unit) {
         }
     }
 }
+
+@Composable
+fun ErrorState(message: String, onRetry: () -> Unit) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.padding(32.dp)
+    ) {
+        Text(
+            message,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.error
+        )
+        Button(onClick = onRetry) {
+            Text("फिर से कोशिश करें")
+        }
+    }
+}
