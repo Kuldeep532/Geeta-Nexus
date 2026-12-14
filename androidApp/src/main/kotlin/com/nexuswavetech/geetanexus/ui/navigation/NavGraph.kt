@@ -15,6 +15,7 @@ sealed class Screen(val route: String) {
     object Home : Screen("home")
     object Chapters : Screen("chapters")
     object Bookmarks : Screen("bookmarks")
+    object Account : Screen("account")
     object Search : Screen("search")
     object Auth : Screen("auth")
     object Onboarding : Screen("onboarding")
@@ -86,6 +87,7 @@ fun GeetaNexusNavGraph(
         }
         composable(Screen.Search.route) { SearchScreen(navController = navController) }
         composable(Screen.Bookmarks.route) { BookmarksScreen(navController = navController) }
+        composable(Screen.Account.route) { AccountScreen(navController = navController) }
         composable(Screen.ReadingHistory.route) { ReadingHistoryScreen(navController = navController) }
         composable(Screen.About.route) { AboutScreen(navController = navController) }
         composable(Screen.Privacy.route) { PrivacyPolicyScreen(navController = navController) }
@@ -94,7 +96,12 @@ fun GeetaNexusNavGraph(
         composable(Screen.Auth.route) {
             AuthScreen(
                 navController = navController,
-                onAuthSuccess = { navController.popBackStack() }
+                onAuthSuccess = {
+                    navController.navigate(Screen.Account.route) {
+                        popUpTo(Screen.Account.route) { inclusive = true }
+                        launchSingleTop = true
+                    }
+                }
             )
         }
     }
