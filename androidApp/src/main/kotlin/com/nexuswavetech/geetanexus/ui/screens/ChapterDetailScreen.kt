@@ -141,7 +141,7 @@ fun ChapterDetailScreen(
                                         }
                                         if (isBookmarked) {
                                             Icon(
-                                                imageVector        = Bookmark,
+                                                imageVector        = Icons.Default.Bookmark,
                                                 contentDescription = "Bookmarked",
                                                 tint               = MaterialTheme.colorScheme.primary,
                                                 modifier           = Modifier.size(16.dp)
