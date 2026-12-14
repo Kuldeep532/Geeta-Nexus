@@ -144,7 +144,7 @@ fun AuthScreen(
                             onClick  = { viewModel.continueAsGuest() },
                             enabled  = !isLoading,
                             modifier = Modifier.semantics { contentDescription = "Continue as guest without signing in" }
-                        ) { Text("Continue as Guest (limited features)") }
+                        ) { Text("Continue as Guest") }
                     }
 
                     AuthMode.SIGN_IN -> {
