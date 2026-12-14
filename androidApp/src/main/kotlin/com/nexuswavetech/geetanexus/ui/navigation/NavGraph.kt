@@ -9,6 +9,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.nexuswavetech.geetanexus.ui.screens.*
 import com.nexuswavetech.geetanexus.ui.viewmodel.AudioViewModel
+import org.koin.androidx.compose.koinViewModel
 
 sealed class Screen(val route: String) {
     object Home : Screen("home")
@@ -59,6 +60,8 @@ fun GeetaNexusNavGraph(
     modifier: Modifier = Modifier,
     startDestination: String = Screen.Home.route
 ) {
+    val audioViewModel = koinViewModel<AudioViewModel>()
+
     NavHost(
         navController = navController,
         startDestination = startDestination,
@@ -93,7 +96,7 @@ fun GeetaNexusNavGraph(
                 chapterNumber = back.arguments?.getInt("chapterNumber") ?: 1,
                 verseNumber = back.arguments?.getInt("verseNumber") ?: 1,
                 navController = navController,
-                audioViewModel = org.koin.androidx.compose.koinViewModel()
+                audioViewModel = audioViewModel
             )
         }
         composable(Screen.Search.route) { SearchScreen(navController = navController) }
