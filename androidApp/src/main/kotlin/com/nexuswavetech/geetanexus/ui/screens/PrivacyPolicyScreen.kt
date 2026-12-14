@@ -2,6 +2,7 @@ package com.nexuswavetech.geetanexus.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -20,66 +21,85 @@ fun PrivacyPolicyScreen(navController: NavController) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Privacy Policy", fontWeight = FontWeight.Bold) },
+                title = { Text("गोपनीयता नीति", fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.Default.ArrowBack, contentDescription = "वापस जाएँ")
                     }
                 }
             )
         }
     ) { padding ->
         LazyColumn(
-            modifier       = Modifier.fillMaxSize().padding(padding),
+            modifier = Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item {
-                Text("Last updated: June 2025", style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    "अंतिम अपडेट: दिसंबर 2026",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
-
-            privacySection("1. Introduction",
-                "${AppConfig.COMPANY_NAME} ("we", "our", "us") operates the ${AppConfig.APP_NAME} mobile application. This Privacy Policy explains how we collect, use, and protect your information when you use our app.")
-
-            privacySection("2. Information We Collect",
-                "**Account Information**: When you sign in with Google, we receive your name, email address, and profile photo from Google. We do not receive your Google password.\n\n**Usage Data**: We may collect anonymised usage statistics (screens visited, features used) to improve the app. This data does not identify you personally.\n\n**Voice Data**: If you use the voice input (STT) feature, your voice is sent to our AI backend for transcription. We do not store voice recordings beyond the duration of the transcription request.\n\n**Device Information**: We may collect device type, OS version, and crash logs for debugging purposes.")
-
-            privacySection("3. How We Use Your Information",
-                "• To provide and personalise the app experience\n• To save your bookmarks and reading progress locally on your device\n• To process your questions through our AI assistant (Aira)\n• To generate audio (TTS) for verses you request\n• To analyse anonymous usage patterns and improve features\n• To respond to your support requests")
-
-            privacySection("4. Data Storage",
-                "Most of your data (bookmarks, reading progress, journal entries) is stored **locally on your device** using Android DataStore and Firebase Firestore (for synced data). We do not store raw conversation data permanently.\n\nWhen you use Aira AI, your question is sent securely to Google Gemini via our Cloudflare Worker gateway. The Worker fetches API keys at runtime — no keys are stored on your device. These AI requests are not stored permanently.\n\nWe use Cloudflare Workers as an API gateway. Cloudflare may log metadata such as request timestamps and IP addresses per their own Privacy Policy.")
-
-            privacySection("5. Third-Party Services",
-                "We use the following third-party services:\n\n**Google Sign-In**: For authentication. Subject to Google's Privacy Policy.\n**Google Gemini AI**: For AI-powered spiritual guidance. Subject to Google's AI Terms.\n**Hugging Face**: For text-to-speech and speech-to-text. Subject to Hugging Face's Privacy Policy.\n**Cloudflare**: For API gateway and security. Subject to Cloudflare's Privacy Policy.\n**DharmicData (GitHub)**: Open-source Bhagavad Gita data (public repository).")
-
-            privacySection("6. Data Security",
-                "We implement industry-standard security measures:\n• Ed25519 digital signature authentication for all API requests\n• HTTPS/TLS encryption for all network communication\n• No cleartext data transmission (enforced via network security config)\n• API keys never stored in app code — served via secure Cloudflare gateway\n• No sensitive data stored in shared preferences unencrypted")
-
-            privacySection("7. Children's Privacy",
-                "${AppConfig.APP_NAME} is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us immediately.")
-
-            privacySection("8. Your Rights",
-                "You have the right to:\n• Access the personal data we hold about you\n• Request deletion of your data\n• Sign out at any time (this removes your profile from the app)\n• Disable voice features and AI features\n\nTo exercise these rights, contact us at ${AppConfig.COMPANY_EMAIL}")
-
-            privacySection("9. Changes to This Policy",
-                "We may update this Privacy Policy from time to time. We will notify you of significant changes by updating the 'Last updated' date. Continued use of the app after changes constitutes acceptance of the updated policy.")
-
-            privacySection("10. Contact Us",
-                "If you have any questions about this Privacy Policy, please contact:\n\n${AppConfig.COMPANY_NAME}\nEmail: ${AppConfig.COMPANY_EMAIL}\nWebsite: ${AppConfig.Social.WEBSITE}")
+            privacySection(
+                "1. परिचय",
+                "${AppConfig.COMPANY_NAME} ${AppConfig.APP_NAME} का संचालन करता है। यह नीति बताती है कि ऐप का उपयोग करते समय कौन-सी जानकारी आपके डिवाइस पर रखी जाती है और किन सेवाओं से संपर्क किया जाता है।"
+            )
+            privacySection(
+                "2. डिवाइस पर सुरक्षित जानकारी",
+                "ऐप आपकी चुनी हुई मंत्र पंक्ति और जाप की संख्या, पिछली बार खोला गया श्लोक तथा बिना साइन इन किए सहेजे गए श्लोक आपके डिवाइस पर रख सकता है। यह जानकारी ऐप की पढ़ने और जाप की सुविधाएँ चलाने के लिए उपयोग होती है।"
+            )
+            privacySection(
+                "3. खाता और सहेजे गए श्लोक",
+                "आप बिना खाता बनाए भगवद्गीता पढ़ सकते हैं और मंत्र जाप कर सकते हैं। यदि आप साइन इन करते हैं, तो आपके खाते से जुड़े सहेजे गए श्लोक और खाता जानकारी ऑनलाइन सुरक्षित की जा सकती है। साइन आउट करने पर ऐप आपके खाते से जुड़ी सुविधाओं का उपयोग बंद कर देता है।"
+            )
+            privacySection(
+                "4. भगवद्गीता की सामग्री",
+                "अध्यायों और श्लोकों की सामग्री उपलब्ध सार्वजनिक भगवद्गीता डेटा स्रोत से प्राप्त की जाती है। सामग्री लोड करने के लिए इंटरनेट कनेक्शन की आवश्यकता हो सकती है।"
+            )
+            privacySection(
+                "5. ऑडियो सुविधा",
+                "यदि आप किसी श्लोक का ऑडियो चलाते हैं, तो उस श्लोक का पाठ ऑडियो तैयार करने वाली संबंधित सेवा को भेजा जा सकता है। ऑडियो सुविधा का उपयोग वैकल्पिक है।"
+            )
+            privacySection(
+                "6. सुरक्षा",
+                "हम उपलब्ध सुरक्षा उपायों का उपयोग करते हैं और ऐप में निजी सेवा कुंजियाँ शामिल नहीं करते। फिर भी इंटरनेट पर डेटा भेजने या किसी ऑनलाइन सेवा का उपयोग करने में पूर्ण सुरक्षा की गारंटी नहीं दी जा सकती।"
+            )
+            privacySection(
+                "7. बच्चों की गोपनीयता",
+                "यह ऐप 13 वर्ष से कम आयु के बच्चों से जानबूझकर निजी जानकारी एकत्र करने के लिए नहीं बनाया गया है।"
+            )
+            privacySection(
+                "8. आपके विकल्प",
+                "आप बिना साइन इन किए ऐप का मुख्य उपयोग कर सकते हैं। आप अपने डिवाइस की सेटिंग से ऐप का स्थानीय डेटा मिटा सकते हैं। खाते से जुड़ी जानकारी हटाने के अनुरोध के लिए हमसे संपर्क करें।"
+            )
+            privacySection(
+                "9. नीति में बदलाव",
+                "ऐप की सुविधाओं या लागू नियमों में बदलाव होने पर इस नीति को अपडेट किया जा सकता है। अपडेट की तारीख इसी पृष्ठ पर दिखाई जाएगी।"
+            )
+            privacySection(
+                "10. संपर्क",
+                "${AppConfig.COMPANY_NAME}\nईमेल: ${AppConfig.COMPANY_EMAIL}\nवेबसाइट: ${AppConfig.Social.WEBSITE}"
+            )
         }
     }
 }
 
-@Suppress("FunctionName")
-private fun androidx.compose.foundation.lazy.LazyListScope.privacySection(title: String, body: String) {
+private fun LazyListScope.privacySection(title: String, body: String) {
     item {
         ElevatedCard(shape = RoundedCornerShape(16.dp)) {
-            Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                Text(body, style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, lineHeight = 22.sp)
+                Text(
+                    body,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    lineHeight = 22.sp
+                )
             }
         }
     }
