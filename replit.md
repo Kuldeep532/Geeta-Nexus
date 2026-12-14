@@ -45,7 +45,7 @@ Temple, other scripture libraries, AI chat, quiz, notes, reading plans, deity di
 Android debug build:
 
 ```bash
-./gradlew :androidApp:assembleDebug
+gradle :androidApp:assembleDebug (Gradle 8.7)
 ```
 
 The GitHub Actions workflow builds the Android debug APK on pushes and pull requests targeting `main`.
