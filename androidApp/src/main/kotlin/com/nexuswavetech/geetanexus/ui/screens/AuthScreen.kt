@@ -78,7 +78,7 @@ fun AuthScreen(
                 Text("Welcome to Gita Nexus",
                     style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center)
-                Text("Sign in to save your progress and access all features across devices.",
+                Text("Sign in to sync your saved verses across devices.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center)
