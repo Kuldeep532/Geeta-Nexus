@@ -10,7 +10,8 @@ The app is intentionally limited to the following user-facing features:
 - Verse reader: Sanskrit text, transliteration and translation where available.
 - Daily verse.
 - Search across Gita verses.
-- Local bookmarks for saved verses.
+- Bookmarks saved on the device for guests and synced to the signed-in account when available.
+- Optional account access for sign-in and sign-out.
 - Continue reading from the last opened verse.
 - Mantra japa with an editable mantra, persistent counter and 108-count progress.
 - Essential privacy, terms and app information screens.
@@ -28,7 +29,7 @@ Temple, other scripture libraries, AI chat, quiz, notes, reading plans, deity di
 ## Data and privacy
 
 - Mantra text, japa count and last-read verse are stored locally on the device.
-- Bookmarks use the app's local bookmark repository when offline.
+- Guest bookmarks are stored locally; signed-in bookmarks are synced to the account.
 - API credentials must never be committed to source control.
 - Existing public Bhagavad Gita data source is configured in `AppConfig.kt`.
 
