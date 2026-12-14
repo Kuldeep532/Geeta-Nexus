@@ -10,12 +10,13 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.semantics.*
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -24,23 +25,17 @@ import com.nexuswavetech.geetanexus.ui.navigation.GeetaNexusNavGraph
 import com.nexuswavetech.geetanexus.ui.navigation.Screen
 import com.nexuswavetech.geetanexus.ui.navigation.fullScreenRoutes
 import com.nexuswavetech.geetanexus.ui.theme.GeetaNexusTheme
-import com.nexuswavetech.geetanexus.ui.viewmodel.AudioViewModel
-import org.koin.androidx.compose.koinViewModel
 
-data class BottomNavItem(
-    val screen: Screen,
+private data class MainTab(
+    val route: String,
     val label: String,
-    val icon: ImageVector,
-    val selectedIcon: ImageVector = icon,
-    val contentDescription: String
+    val description: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector
 )
 
-val bottomNavItems = listOf(
-    BottomNavItem(Screen.Profile, "Profile", Icons.Default.AccountCircle, Icons.Filled.AccountCircle, "My profile"),
-    BottomNavItem(Screen.Mandir, "मंदिर", Icons.Default.TempleHindu, Icons.Filled.TempleHindu, "Radha Krishna Mandir"),
-    BottomNavItem(Screen.ReadingHistory, "History", Icons.Default.History, Icons.Filled.History, "Reading history"),
-    BottomNavItem(Screen.DeityIdentity, "भगवान की पहचान", Icons.Default.AutoAwesome, Icons.Filled.AutoAwesome, "पहचानिए और जानिए भगवान के बारे में"),
-    BottomNavItem(Screen.Reading, "Reading", Icons.Default.MenuBook, Icons.Filled.MenuBook, "Reading"),
+private val mainTabs = listOf(
+    MainTab(Screen.Home.route, "भगवद्गीता", "भगवद्गीता पढ़ें", Icons.Default.MenuBook),
+    MainTab(Screen.MantraJapa.route, "मंत्र जाप", "मंत्र जाप काउंटर", Icons.Default.SelfImprovement)
 )
 
 class MainActivity : ComponentActivity() {
@@ -58,12 +53,10 @@ class MainActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GeetaNexusAppRoot() {
-    val navController      = rememberNavController()
-    val audioViewModel     = koinViewModel<AudioViewModel>()
-    val backStackEntry     by navController.currentBackStackEntryAsState()
-    val currentDestination  = backStackEntry?.destination
-    val currentRoute        = currentDestination?.route ?: ""
-
+    val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = backStackEntry?.destination
+    val currentRoute = currentDestination?.route ?: ""
     val showBottomBar = fullScreenRoutes.none { currentRoute.startsWith(it.substringBefore("{")) }
 
     Scaffold(
@@ -71,37 +64,29 @@ fun GeetaNexusAppRoot() {
         bottomBar = {
             AnimatedVisibility(
                 visible = showBottomBar,
-                enter   = slideInVertically { it },
-                exit    = slideOutVertically { it }
+                enter = slideInVertically { it },
+                exit = slideOutVertically { it }
             ) {
                 NavigationBar {
-                    bottomNavItems.forEach { item ->
-                        val selected = currentDestination?.hierarchy?.any {
-                            it.route == item.screen.route
-                        } == true
+                    mainTabs.forEach { tab ->
+                        val selected = currentDestination?.hierarchy?.any { it.route == tab.route } == true
                         NavigationBarItem(
-                            selected  = selected,
-                            onClick   = {
-                                navController.navigate(item.screen.route) {
+                            selected = selected,
+                            onClick = {
+                                navController.navigate(tab.route) {
                                     popUpTo(navController.graph.findStartDestination().id) {
                                         saveState = true
                                     }
                                     launchSingleTop = true
-                                    restoreState    = true
+                                    restoreState = true
                                 }
                             },
-                            icon = {
-                                Icon(
-                                    imageVector        = if (selected) item.selectedIcon else item.icon,
-                                    contentDescription = null   // label handles accessibility
-                                )
-                            },
+                            icon = { Icon(tab.icon, contentDescription = null) },
                             label = {
                                 Text(
-                                    text = item.label,
+                                    tab.label,
                                     modifier = Modifier.semantics {
-                                        contentDescription = item.contentDescription +
-                                            if (selected) ", selected" else ""
+                                        contentDescription = tab.description + if (selected) ", चयनित" else ""
                                     }
                                 )
                             }
@@ -112,9 +97,8 @@ fun GeetaNexusAppRoot() {
         }
     ) { padding ->
         GeetaNexusNavGraph(
-            navController  = navController,
-            audioViewModel = audioViewModel,
-            modifier       = Modifier.padding(padding)
+            navController = navController,
+            modifier = Modifier.padding(padding)
         )
     }
 }
