@@ -15,6 +15,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavController
 import com.nexuswavetech.geetanexus.ui.viewmodel.AudioViewModel
 import com.nexuswavetech.geetanexus.ui.viewmodel.GitaViewModel
@@ -29,6 +30,7 @@ fun VerseReaderScreen(
     audioViewModel: AudioViewModel,
     gitaViewModel: GitaViewModel = koinViewModel()
 ) {
+    val context = LocalContext.current
     val verseState by gitaViewModel.currentVerseState.collectAsState()
     val isBookmarked by gitaViewModel.isCurrentVerseBookmarked.collectAsState()
     val isPlaying   by audioViewModel.isPlaying.collectAsState()
@@ -41,6 +43,11 @@ fun VerseReaderScreen(
     var slideDirection by remember { mutableStateOf(1) }
 
     LaunchedEffect(chapterNumber, verseNumber) {
+        context.getSharedPreferences("gita_reading_history", android.content.Context.MODE_PRIVATE)
+            .edit()
+            .putInt("last_chapter", chapterNumber)
+            .putInt("last_verse", verseNumber)
+            .apply()
         gitaViewModel.loadVerse(chapterNumber, verseNumber)
     }
 
