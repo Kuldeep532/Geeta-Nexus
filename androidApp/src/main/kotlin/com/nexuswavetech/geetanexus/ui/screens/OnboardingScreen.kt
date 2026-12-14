@@ -25,20 +25,21 @@ private data class OnboardingPage(
 
 private val pages = listOf(
     OnboardingPage(
-        icon  = Icons.Default.MenuBook,
-        title = "Sacred Wisdom",
-        body  = "Read all 700 verses of the Bhagavad Gita in Sanskrit, transliteration, and English — chapter by chapter or verse by verse."
+        icon = Icons.Default.MenuBook,
+        title = "भगवद्गीता पढ़ें",
+        body = "18 अध्यायों और 700 श्लोकों का अध्ययन करें। उपलब्ध संस्कृत पाठ और अनुवाद पढ़ें।"
     ),
     OnboardingPage(
-        icon  = Icons.Default.AutoAwesome,
-        title = "Ask Aira AI",
-        body  = "Your AI spiritual companion answers life questions, guides you to relevant verses, and offers practical wisdom rooted in the Gita."
+        icon = Icons.Default.SelfImprovement,
+        title = "मंत्र जाप करें",
+        body = "अपना मंत्र चुनें, जाप की संख्या गिनें और 108 जाप के लक्ष्य की प्रगति देखें।"
     ),
     OnboardingPage(
-        icon  = Icons.Default.Bookmark,
-        title = "Save & Reflect",
-        body  = "Bookmark verses that resonate, track your daily sadhana, and journal your reflections — all in one place."
+        icon = Icons.Default.Bookmark,
+        title = "अपनी पढ़ाई सुरक्षित रखें",
+        body = "ज़रूरी श्लोक सहेजें और पिछली बार पढ़े गए श्लोक से फिर शुरुआत करें।"
     )
+
 )
 
 @OptIn(ExperimentalFoundationApi::class)
