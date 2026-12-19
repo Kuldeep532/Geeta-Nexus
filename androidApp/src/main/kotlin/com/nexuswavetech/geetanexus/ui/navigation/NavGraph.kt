@@ -15,16 +15,13 @@ sealed class Screen(val route: String) {
     object Home : Screen("home")
     object Chapters : Screen("chapters")
     object Bookmarks : Screen("bookmarks")
-    object Account : Screen("account")
     object Search : Screen("search")
-    object Auth : Screen("auth")
-    object Onboarding : Screen("onboarding")
     object ReadingHistory : Screen("reading_history")
     object MantraJapa : Screen("mantra_japa")
     object About : Screen("about")
     object Privacy : Screen("privacy_policy")
     object Terms : Screen("terms")
-
+    object AudioChapters : Screen("audio_chapters")
 
     object ChapterDetail : Screen("chapter_detail/{chapterNumber}") {
         fun route(n: Int) = "chapter_detail/$n"
@@ -34,11 +31,7 @@ sealed class Screen(val route: String) {
     }
 }
 
-val fullScreenRoutes = setOf(
-    Screen.Onboarding.route,
-    Screen.Auth.route,
-    "verse_reader/"
-)
+val fullScreenRoutes = setOf("verse_reader/")
 
 @Composable
 fun GeetaNexusNavGraph(
@@ -47,37 +40,19 @@ fun GeetaNexusNavGraph(
     startDestination: String = Screen.Home.route
 ) {
     val audioViewModel = koinViewModel<AudioViewModel>()
-
-    NavHost(
-        navController = navController,
-        startDestination = startDestination,
-        modifier = modifier
-    ) {
-        composable(Screen.Home.route) {
-            HomeScreen(navController = navController)
+    NavHost(navController = navController, startDestination = startDestination, modifier = modifier) {
+        composable(Screen.Home.route) { HomeScreen(navController = navController) }
+        composable(Screen.MantraJapa.route) { MantraJapaScreen() }
+        composable(Screen.Chapters.route) { ChaptersScreen(navController = navController) }
+        composable(route = Screen.ChapterDetail.route,
+            arguments = listOf(navArgument("chapterNumber") { type = NavType.IntType })) { back ->
+            ChapterDetailScreen(back.arguments?.getInt("chapterNumber") ?: 1, navController)
         }
-        composable(Screen.MantraJapa.route) {
-            MantraJapaScreen()
-        }
-        composable(Screen.Chapters.route) {
-            ChaptersScreen(navController = navController)
-        }
-        composable(
-            route = Screen.ChapterDetail.route,
-            arguments = listOf(navArgument("chapterNumber") { type = NavType.IntType })
-        ) { back ->
-            ChapterDetailScreen(
-                chapterNumber = back.arguments?.getInt("chapterNumber") ?: 1,
-                navController = navController
-            )
-        }
-        composable(
-            route = Screen.VerseReader.route,
+        composable(route = Screen.VerseReader.route,
             arguments = listOf(
                 navArgument("chapterNumber") { type = NavType.IntType },
                 navArgument("verseNumber") { type = NavType.IntType }
-            )
-        ) { back ->
+            )) { back ->
             VerseReaderScreen(
                 chapterNumber = back.arguments?.getInt("chapterNumber") ?: 1,
                 verseNumber = back.arguments?.getInt("verseNumber") ?: 1,
@@ -87,22 +62,9 @@ fun GeetaNexusNavGraph(
         }
         composable(Screen.Search.route) { SearchScreen(navController = navController) }
         composable(Screen.Bookmarks.route) { BookmarksScreen(navController = navController) }
-        composable(Screen.Account.route) { AccountScreen(navController = navController) }
         composable(Screen.ReadingHistory.route) { ReadingHistoryScreen(navController = navController) }
         composable(Screen.About.route) { AboutScreen(navController = navController) }
         composable(Screen.Privacy.route) { PrivacyPolicyScreen(navController = navController) }
         composable(Screen.Terms.route) { TermsScreen(navController = navController) }
-        composable(Screen.Onboarding.route) { OnboardingScreen(navController = navController) }
-        composable(Screen.Auth.route) {
-            AuthScreen(
-                navController = navController,
-                onAuthSuccess = {
-                    navController.navigate(Screen.Account.route) {
-                        popUpTo(Screen.Account.route) { inclusive = true }
-                        launchSingleTop = true
-                    }
-                }
-            )
-        }
     }
 }
