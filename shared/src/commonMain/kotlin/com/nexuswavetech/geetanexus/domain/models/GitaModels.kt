@@ -192,32 +192,6 @@ data class QuizSession(
         if (totalQuestions == 0) 0f else score.toFloat() / totalQuestions
 }
 
-// ── User ──────────────────────────────────────────────────────────────────────
-
-@Serializable
-data class UserProfile(
-    val uid: String,
-    val displayName: String,
-    val email: String,
-    val photoUrl: String? = null,
-    val xp: Int = 0,
-    val level: Int = 1,
-    val chaptersRead: Set<Int> = emptySet(),
-    val bookmarkedVerseIds: Set<String> = emptySet(),
-    val streakDays: Int = 0,
-    val isAnonymous: Boolean = false
-) {
-    val levelTitle: String get() = when (level) {
-        1    -> "Seeker"
-        2    -> "Student"
-        3    -> "Devotee"
-        4    -> "Scholar"
-        5    -> "Guru"
-        else -> "Enlightened"
-    }
-    val xpForNextLevel: Int get() = level * 500
-}
-
 // ── Satsang / Community ───────────────────────────────────────────────────────
 
 data class SatsangPost(
