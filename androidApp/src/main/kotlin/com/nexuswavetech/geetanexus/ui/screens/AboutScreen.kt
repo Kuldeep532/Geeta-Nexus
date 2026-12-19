@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
@@ -19,6 +20,7 @@ import com.nexuswavetech.geetanexus.ui.navigation.Screen
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutScreen(navController: NavController) {
+    val uriHandler = LocalUriHandler.current
     Scaffold(
         topBar = {
             TopAppBar(
@@ -37,25 +39,18 @@ fun AboutScreen(navController: NavController) {
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item {
-                ElevatedCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(22.dp)
-                ) {
+                ElevatedCard(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp)) {
                     Column(
                         modifier = Modifier.fillMaxWidth().padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(
-                            Icons.Default.MenuBook,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(48.dp)
-                        )
-                        Text(AppConfig.APP_NAME, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                        Icon(Icons.Default.MenuBook, contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(48.dp))
+                        Text("Geeta Nexus", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                         Text("संस्करण ${AppConfig.APP_VERSION}", style = MaterialTheme.typography.labelMedium)
                         Text(
-                            "भगवद्गीता के अध्ययन और मंत्र जाप के लिए एक सरल ऐप।",
+                            "श्रीमद्भगवद्गीता के अध्ययन, श्लोकों को समझने और आध्यात्मिक अभ्यास के लिए बनाया गया एक सरल ऐप।",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -66,31 +61,57 @@ fun AboutScreen(navController: NavController) {
                 InfoCard(
                     icon = Icons.Default.Favorite,
                     title = "हमारा उद्देश्य",
-                    body = "Gita Nexus का उद्देश्य श्रीमद्भगवद्गीता के 18 अध्यायों और 700 श्लोकों को पढ़ना और समझना आसान बनाना है। ऐप में मंत्र जाप की सुविधा भी उपलब्ध है।"
+                    body = "Geeta Nexus का उद्देश्य श्रीमद्भगवद्गीता के सभी 18 अध्यायों और 700 श्लोकों को सरल तरीके से पढ़ने, समझने और सुनने में मदद करना है। ऐप में अध्यायवार ऑडियो, श्लोक खोज, सहेजे गए श्लोक और मंत्र जाप जैसी सुविधाएँ उपलब्ध हैं।"
                 )
             }
             item {
                 ElevatedCard(shape = RoundedCornerShape(18.dp)) {
-                    Column(
-                        modifier = Modifier.padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp)
-                    ) {
+                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         Text("मुख्य सुविधाएँ", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                        FeatureRow(Icons.Default.MenuBook, "भगवद्गीता", "18 अध्याय, 700 श्लोक और उपलब्ध अनुवाद।")
-                        FeatureRow(Icons.Default.Search, "श्लोक खोजें", "संस्कृत श्लोक और उनके अर्थ खोजें।")
-                        FeatureRow(Icons.Default.Bookmark, "सहेजे गए श्लोक", "ज़रूरी श्लोकों को बाद में पढ़ने के लिए सुरक्षित रखें।")
-                        FeatureRow(Icons.Default.History, "पढ़ना जारी रखें", "पिछली बार खोले गए श्लोक से दोबारा शुरू करें।")
-                        FeatureRow(Icons.Default.SelfImprovement, "मंत्र जाप", "अपना मंत्र चुनें और जाप की संख्या सुरक्षित रखें।")
-                        FeatureRow(Icons.Default.RecordVoiceOver, "श्लोक सुनें", "जहाँ उपलब्ध हो, वहाँ श्लोक का ऑडियो सुनें।")
+                        FeatureRow(Icons.Default.MenuBook, "भगवद्गीता", "18 अध्याय और 700 श्लोक।")
+                        FeatureRow(Icons.Default.Headphones, "ऑडियो अध्याय", "उपलब्ध भाषाओं में अध्यायवार ऑडियो।")
+                        FeatureRow(Icons.Default.Search, "श्लोक खोजें", "श्लोक और उनके अर्थ खोजें।")
+                        FeatureRow(Icons.Default.Bookmark, "सहेजे गए श्लोक", "ज़रूरी श्लोक बाद में पढ़ने के लिए रखें।")
+                        FeatureRow(Icons.Default.History, "पढ़ना जारी रखें", "पिछली बार पढ़े गए स्थान से शुरू करें।")
+                        FeatureRow(Icons.Default.SelfImprovement, "मंत्र जाप", "मंत्र चुनें और जाप की संख्या गिनें।")
                     }
                 }
             }
             item {
                 InfoCard(
-                    icon = Icons.Default.Business,
-                    title = "ऐप संचालन",
-                    body = "संचालन: ${AppConfig.COMPANY_NAME}\nविकास: ${AppConfig.DEVELOPER_NAME}"
+                    icon = Icons.Default.Person,
+                    title = "निर्माता",
+                    body = "Developed by ${AppConfig.DEVELOPER_NAME}"
                 )
+            }
+            item {
+                ElevatedCard(shape = RoundedCornerShape(18.dp)) {
+                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("वेबसाइट", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text("हमारी वेबसाइट और अन्य जानकारी देखने के लिए नीचे दिए गए लिंक को खोलें।",
+                            style = MaterialTheme.typography.bodyMedium)
+                        TextButton(onClick = { uriHandler.openUri(AppConfig.Social.WEBSITE) }) {
+                            Icon(Icons.Default.Language, contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text("व्यक्तिगत वेबसाइट खोलें")
+                        }
+                    }
+                }
+            }
+            item {
+                ElevatedCard(shape = RoundedCornerShape(18.dp)) {
+                    Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("सोशल मीडिया", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                        Text("अपडेट और जानकारी के लिए सोशल मीडिया पर जुड़ें।",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        SocialLink("Instagram", AppConfig.Social.INSTAGRAM) { uriHandler.openUri(AppConfig.Social.INSTAGRAM) }
+                        SocialLink("Facebook", AppConfig.Social.FACEBOOK) { uriHandler.openUri(AppConfig.Social.FACEBOOK) }
+                        SocialLink("WhatsApp Channel", AppConfig.Social.WHATSAPP_CHANNEL) { uriHandler.openUri(AppConfig.Social.WHATSAPP_CHANNEL) }
+                        SocialLink("LinkedIn", AppConfig.Social.LINKEDIN) { uriHandler.openUri(AppConfig.Social.LINKEDIN) }
+                        SocialLink("X", AppConfig.Social.X) { uriHandler.openUri(AppConfig.Social.X) }
+                    }
+                }
             }
             item {
                 InfoCard(
@@ -100,16 +121,9 @@ fun AboutScreen(navController: NavController) {
                 )
             }
             item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly
-                ) {
-                    TextButton(onClick = { navController.navigate(Screen.Privacy.route) }) {
-                        Text("गोपनीयता नीति")
-                    }
-                    TextButton(onClick = { navController.navigate(Screen.Terms.route) }) {
-                        Text("सेवा की शर्तें")
-                    }
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    TextButton(onClick = { navController.navigate(Screen.Privacy.route) }) { Text("गोपनीयता नीति") }
+                    TextButton(onClick = { navController.navigate(Screen.Terms.route) }) { Text("सेवा की शर्तें") }
                 }
             }
         }
@@ -117,16 +131,18 @@ fun AboutScreen(navController: NavController) {
 }
 
 @Composable
+private fun SocialLink(label: String, url: String, onClick: () -> Unit) {
+    TextButton(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+        Text(label, modifier = Modifier.weight(1f))
+        Icon(Icons.Default.OpenInNew, contentDescription = "लिंक खोलें")
+    }
+}
+
+@Composable
 private fun InfoCard(icon: ImageVector, title: String, body: String) {
     ElevatedCard(shape = RoundedCornerShape(18.dp)) {
-        Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             }
@@ -137,10 +153,7 @@ private fun InfoCard(icon: ImageVector, title: String, body: String) {
 
 @Composable
 private fun FeatureRow(icon: ImageVector, title: String, description: String) {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.Top
-    ) {
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
