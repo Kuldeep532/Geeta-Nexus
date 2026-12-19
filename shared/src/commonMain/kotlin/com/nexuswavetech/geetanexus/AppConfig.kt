@@ -3,7 +3,6 @@ package com.nexuswavetech.geetanexus
 object AppConfig {
     const val APP_NAME = "Geeta Nexus"
     const val DEVELOPER_NAME = "Kuldeep Kumar Yadav"
-    const val COMPANY_NAME = "Geeta Nexus"
     const val COMPANY_EMAIL = "kuldeepky538@gmail.com"
     const val APP_VERSION = "2.0.0"
 
