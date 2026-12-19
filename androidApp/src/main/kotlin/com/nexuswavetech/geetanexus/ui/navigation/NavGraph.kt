@@ -61,6 +61,7 @@ fun GeetaNexusNavGraph(
             )
         }
         composable(Screen.Search.route) { SearchScreen(navController = navController) }
+        composable(Screen.AudioChapters.route) { AudioChaptersScreen(navController = navController, audioViewModel = audioViewModel) }
         composable(Screen.Bookmarks.route) { BookmarksScreen(navController = navController) }
         composable(Screen.ReadingHistory.route) { ReadingHistoryScreen(navController = navController) }
         composable(Screen.About.route) { AboutScreen(navController = navController) }
