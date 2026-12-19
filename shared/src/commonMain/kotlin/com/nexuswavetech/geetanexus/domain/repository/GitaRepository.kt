@@ -59,13 +59,3 @@ interface SadhanaRepository {
     suspend fun getStreak(): Int
 }
 
-interface UserRepository {
-    suspend fun getCurrentUser(): UserProfile?
-    suspend fun signInWithGoogle(idToken: String): Result<UserProfile>
-    suspend fun signInWithEmailPassword(email: String, password: String): Result<UserProfile>
-    suspend fun signUpWithEmailPassword(email: String, password: String, name: String): Result<UserProfile>
-    suspend fun signInAsGuest(): Result<UserProfile>
-    suspend fun signOut()
-    suspend fun updateProfile(profile: UserProfile): Result<Unit>
-    suspend fun deleteAccount(): Result<Unit>
-}
