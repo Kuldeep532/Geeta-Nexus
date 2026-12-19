@@ -80,7 +80,7 @@ fun TermsScreen(navController: NavController) {
             )
             termsSection(
                 "10. संपर्क",
-                "${AppConfig.COMPANY_NAME}\nईमेल: ${AppConfig.COMPANY_EMAIL}\nवेबसाइट: ${AppConfig.Social.WEBSITE}"
+                "Developed by ${AppConfig.DEVELOPER_NAME}\nईमेल: ${AppConfig.COMPANY_EMAIL}\nवेबसाइट: ${AppConfig.Social.WEBSITE}"
             )
         }
     }
