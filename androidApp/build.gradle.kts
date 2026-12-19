@@ -5,7 +5,6 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.compose.compiler)
-    // NOTE: No google-services plugin — Firebase initialized programmatically
 }
 
 val localProps = Properties().apply {
@@ -32,15 +31,6 @@ android {
         // NEVER hardcode this value here
         buildConfigField("String", "ED25519_PRIVATE_KEY",
             "\"${secret("ED25519_PRIVATE_KEY", "ed25519.private.key")}\"")
-
-        // Google Credential Manager
-        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID",
-            "\"${secret("GOOGLE_WEB_CLIENT_ID", "google.web.client.id")}\"")
-
-        buildConfigField("String", "SUPABASE_URL",
-            "\"https://cpbwiarqlvtlnwbkmpws.supabase.co\"")
-        buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY",
-            "\"${secret("SUPABASE_PUBLISHABLE_KEY", "supabase.publishable.key")}\"")
 
     }
 
@@ -90,11 +80,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.datastore.prefs)
 
-    // Credentials / Google Sign-In (Credential Manager)
-    implementation(libs.androidx.credentials)
-    implementation(libs.androidx.credentials.play)
-    implementation(libs.googleid)
-
     // Media3 / ExoPlayer
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.ui)
@@ -114,12 +99,6 @@ dependencies {
     // Image
     implementation(libs.coil.compose)
 
-
-    // Firebase BOM — no google-services plugin; initialized with FirebaseOptions.Builder
-    val firebaseBom = platform(libs.firebase.bom)
-    implementation(firebaseBom)
-    implementation(libs.firebase.messaging)
-    implementation(libs.firebase.analytics)
 
     // WorkManager (daily verse notifications)
     implementation(libs.work.manager)
