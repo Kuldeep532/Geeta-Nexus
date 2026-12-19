@@ -44,7 +44,7 @@ fun TermsScreen(navController: NavController) {
             }
             termsSection(
                 "1. शर्तों की स्वीकृति",
-                "${AppConfig.APP_NAME} का उपयोग करके आप इन सेवा शर्तों से सहमत होते हैं। यदि आप इन शर्तों से सहमत नहीं हैं, तो कृपया ऐप का उपयोग न करें। ऐप का संचालन ${AppConfig.COMPANY_NAME} करता है।"
+                "${AppConfig.APP_NAME} का उपयोग करके आप इन सेवा शर्तों से सहमत होते हैं। यदि आप इन शर्तों से सहमत नहीं हैं, तो कृपया ऐप का उपयोग न करें। ऐप का विकास ${AppConfig.DEVELOPER_NAME} ने किया है।"
             )
             termsSection(
                 "2. ऐप की सुविधाएँ",
