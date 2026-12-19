@@ -60,13 +60,6 @@ fun HomeScreen(
                             onDismissRequest = { showInfoMenu = false }
                         ) {
                             DropdownMenuItem(
-                                text = { Text("खाता") },
-                                onClick = {
-                                    showInfoMenu = false
-                                    navController.navigate(Screen.Account.route)
-                                }
-                            )
-                            DropdownMenuItem(
                                 text = { Text("गोपनीयता नीति") },
                                 onClick = {
                                     showInfoMenu = false
@@ -123,6 +116,21 @@ fun HomeScreen(
                         Text("अध्याय पढ़ें", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
                         Text("अपनी पसंद का अध्याय चुनें और श्लोक पढ़ें।", style = MaterialTheme.typography.bodyMedium)
                         Text("सभी 18 अध्याय", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+                    }
+                }
+            }
+            item {
+                ElevatedCard(
+                    onClick = { navController.navigate(Screen.AudioChapters.route) },
+                    modifier = Modifier.fillMaxWidth().semantics {
+                        contentDescription = "भगवद्गीता के अध्यायों का ऑडियो सुनें"
+                    },
+                    shape = RoundedCornerShape(20.dp)
+                ) {
+                    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Icon(Icons.Default.Headphones, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                        Text("ऑडियो अध्याय", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                        Text("18 अध्यायों के उपलब्ध ऑडियो खोजें और सुनें।", style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }
